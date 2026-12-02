@@ -1,0 +1,13 @@
+--- a/lib/src/cached_network_image.dart
++++ b/lib/src/cached_network_image.dart
+@@ -31,6 +31,10 @@
+   final Map<String, String>? headers;
+ 
+   @override
++  WebHtmlElementStrategy get webHtmlElementStrategy =>
++      WebHtmlElementStrategy.never;
++
++  @override
+   Future<NetworkImage> obtainKey(ImageConfiguration configuration) {
+     return SynchronousFuture<NetworkImage>(this);
+   }

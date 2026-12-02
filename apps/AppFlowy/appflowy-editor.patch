@@ -1,0 +1,14 @@
+diff --git a/lib/src/editor/editor_component/service/ime/delta_input_service.dart b/lib/src/editor/editor_component/service/ime/delta_input_service.dart
+index d9f7ed00..b66121c2 100644
+--- a/lib/src/editor/editor_component/service/ime/delta_input_service.dart
++++ b/lib/src/editor/editor_component/service/ime/delta_input_service.dart
+@@ -16,6 +16,9 @@ class DeltaTextInputService extends TextInputService with DeltaTextInputClient {
+   @override
+   TextRange? composingTextRange;
+ 
++  @override
++  bool onFocusReceived() => false;
++
+   @override
+   bool get attached => _textInputConnection?.attached ?? false;
+ 

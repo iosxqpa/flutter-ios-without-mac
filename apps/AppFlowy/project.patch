@@ -1,0 +1,624 @@
+diff --git a/frontend/appflowy_flutter/lib/flutter/af_dropdown_menu.dart b/frontend/appflowy_flutter/lib/flutter/af_dropdown_menu.dart
+index 157be01..83a7002 100644
+--- a/frontend/appflowy_flutter/lib/flutter/af_dropdown_menu.dart
++++ b/frontend/appflowy_flutter/lib/flutter/af_dropdown_menu.dart
+@@ -666,8 +666,8 @@ class _AFDropdownMenuState<T> extends State<AFDropdownMenu<T>> {
+         ),
+       );
+     }
+-    final InputDecorationTheme effectiveInputDecorationTheme =
+-        widget.inputDecorationTheme ??
++    final InputDecorationThemeData effectiveInputDecorationTheme =
++        widget.inputDecorationTheme?.data ??
+             theme.inputDecorationTheme ??
+             defaults.inputDecorationTheme!;
+ 
+@@ -1059,7 +1059,7 @@ class _DropdownMenuDefaultsM3 extends DropdownMenuThemeData {
+   }
+ 
+   @override
+-  InputDecorationTheme get inputDecorationTheme {
+-    return const InputDecorationTheme(border: OutlineInputBorder());
++  InputDecorationThemeData get inputDecorationTheme {
++    return const InputDecorationThemeData(border: OutlineInputBorder());
+   }
+ }
+diff --git a/frontend/appflowy_flutter/packages/flowy_infra/pubspec.yaml b/frontend/appflowy_flutter/packages/flowy_infra/pubspec.yaml
+index 9bf0245..478c649 100644
+--- a/frontend/appflowy_flutter/packages/flowy_infra/pubspec.yaml
++++ b/frontend/appflowy_flutter/packages/flowy_infra/pubspec.yaml
+@@ -19,7 +19,6 @@ dependencies:
+   freezed_annotation: ^2.1.0
+   file_picker: ^8.0.2
+   file: ^7.0.0
+-  analyzer: 6.11.0
+ 
+ dev_dependencies:
+   build_runner: ^2.4.9
+diff --git a/frontend/appflowy_flutter/packages/flowy_infra_ui/pubspec.yaml b/frontend/appflowy_flutter/packages/flowy_infra_ui/pubspec.yaml
+index b5b5c22..2f08c36 100644
+--- a/frontend/appflowy_flutter/packages/flowy_infra_ui/pubspec.yaml
++++ b/frontend/appflowy_flutter/packages/flowy_infra_ui/pubspec.yaml
+@@ -31,7 +31,6 @@ dependencies:
+   flowy_svg:
+     path: ../flowy_svg
+ 
+-  analyzer: 6.11.0
+ 
+ dev_dependencies:
+   build_runner: ^2.4.9
+diff --git a/frontend/appflowy_flutter/pubspec.lock b/frontend/appflowy_flutter/pubspec.lock
+index cffff84..59fd2f0 100644
+--- a/frontend/appflowy_flutter/pubspec.lock
++++ b/frontend/appflowy_flutter/pubspec.lock
+@@ -5,23 +5,18 @@ packages:
+     dependency: transitive
+     description:
+       name: _fe_analyzer_shared
+-      sha256: "16e298750b6d0af7ce8a3ba7c18c69c3785d11b15ec83f6dcd0ad2a0009b3cab"
++      sha256: da0d9209ca76bde579f2da330aeb9df62b6319c834fa7baae052021b0462401f
+       url: "https://pub.dev"
+     source: hosted
+-    version: "76.0.0"
+-  _macros:
+-    dependency: transitive
+-    description: dart
+-    source: sdk
+-    version: "0.3.3"
++    version: "85.0.0"
+   analyzer:
+-    dependency: "direct main"
++    dependency: transitive
+     description:
+       name: analyzer
+-      sha256: "1f14db053a8c23e260789e9b0980fa27f2680dd640932cae5e1137cce0e46e1e"
++      sha256: "974859dc0ff5f37bc4313244b3218c791810d03ab3470a579580279ba971a48d"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.11.0"
++    version: "7.7.1"
+   animations:
+     dependency: transitive
+     description:
+@@ -272,14 +267,6 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "9.0.0"
+-  bloc_test:
+-    dependency: "direct dev"
+-    description:
+-      name: bloc_test
+-      sha256: "1dd549e58be35148bc22a9135962106aa29334bc1e3f285994946a1057b29d7b"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "10.0.0"
+   boolean_selector:
+     dependency: transitive
+     description:
+@@ -389,10 +376,10 @@ packages:
+     dependency: transitive
+     description:
+       name: characters
+-      sha256: "04a925763edad70e8443c99234dc3328f442e811f1d8fd1a72f1c8ad0f69a605"
++      sha256: faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.3.0"
++    version: "1.4.1"
+   charcode:
+     dependency: transitive
+     description:
+@@ -413,10 +400,10 @@ packages:
+     dependency: transitive
+     description:
+       name: clock
+-      sha256: cb6d7f03e1de671e34607e909a7213e31d7752be4fb66a86d29fe1eb14bfb5cf
++      sha256: e51d50bca3217c9a9fa2b41a30e4a38971133f5f9ec7a3d57bae095007f1d28e
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.1.1"
++    version: "1.1.3"
+   code_builder:
+     dependency: transitive
+     description:
+@@ -429,10 +416,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: collection
+-      sha256: a1ace0a119f20aabc852d165077c036cd864315bd99b7eaa10a60100341941bf
++      sha256: "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.19.0"
++    version: "1.19.1"
+   connectivity_plus:
+     dependency: "direct main"
+     description:
+@@ -457,22 +444,14 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "3.1.2"
+-  coverage:
+-    dependency: transitive
+-    description:
+-      name: coverage
+-      sha256: e3493833ea012784c740e341952298f1cc77f1f01b1bbc3eb4eecf6984fb7f43
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.11.1"
+   cross_cache:
+     dependency: transitive
+     description:
+       name: cross_cache
+-      sha256: "80329477264c73f09945ee780ccdc84df9231f878dc7227d132d301e34ff310b"
++      sha256: "67152d01cc7b1bb355bcd3a7ae390cea2f2e0cb46fb6fa7eb29c331206b0db07"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.0.4"
++    version: "0.0.6"
+   cross_file:
+     dependency: "direct main"
+     description:
+@@ -501,10 +480,10 @@ packages:
+     dependency: transitive
+     description:
+       name: dart_style
+-      sha256: "7856d364b589d1f08986e140938578ed36ed948581fbc3bc9aef1805039ac5ab"
++      sha256: "8a0e5fba27e8ee025d2ffb4ee820b4e6e2cf5e4246a6b1a477eb66866947e0bb"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.3.7"
++    version: "3.1.1"
+   dbus:
+     dependency: transitive
+     description:
+@@ -621,10 +600,10 @@ packages:
+     dependency: "direct dev"
+     description:
+       name: envied_generator
+-      sha256: "9a49ca9f3744069661c4f2c06993647699fae2773bca10b593fbb3228d081027"
++      sha256: "8b17541dc536461d2632ef82ce3dfa2f9f6dda9bfc3389cde2f0e2014bd1b78a"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.0.1"
++    version: "1.1.0"
+   equatable:
+     dependency: "direct main"
+     description:
+@@ -653,10 +632,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: extended_text_field
+-      sha256: "3996195c117c6beb734026a7bc0ba80d7e4e84e4edd4728caa544d8209ab4d7d"
++      sha256: "495b8cc6b4a66b5323d71afe1df1c5f08b716fdc925e4339aeaa14a2f0cf65a9"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "16.0.2"
++    version: "17.0.0"
+   extended_text_library:
+     dependency: "direct main"
+     description:
+@@ -669,10 +648,10 @@ packages:
+     dependency: transitive
+     description:
+       name: fake_async
+-      sha256: "511392330127add0b769b75a987850d136345d9227c6b94c96a04cf4a391bf78"
++      sha256: "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.3.1"
++    version: "1.3.3"
+   ffi:
+     dependency: transitive
+     description:
+@@ -890,10 +869,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: flutter_math_fork
+-      sha256: "284bab89b2fbf1bc3a0baf13d011c1dd324d004e35d177626b77f2fc056366ac"
++      sha256: "6d5f2f1aa57ae539ffb0a04bb39d2da67af74601d685a161aff7ce5bda5fa407"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.7.3"
++    version: "0.7.4"
+   flutter_plugin_android_lifecycle:
+     dependency: transitive
+     description:
+@@ -930,10 +909,10 @@ packages:
+     dependency: "direct overridden"
+     description:
+       name: flutter_sticky_header
+-      sha256: "7f76d24d119424ca0c95c146b8627a457e8de8169b0d584f766c2c545db8f8be"
++      sha256: fb4fda6164ef3e5fc7ab73aba34aad253c17b7c6ecf738fa26f1a905b7d2d1e2
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.7.0"
++    version: "0.8.0"
+   flutter_svg:
+     dependency: transitive
+     description:
+@@ -972,10 +951,10 @@ packages:
+     dependency: "direct dev"
+     description:
+       name: freezed
+-      sha256: "44c19278dd9d89292cf46e97dc0c1e52ce03275f40a97c5a348e802a924bf40e"
++      sha256: "59a584c24b3acdc5250bb856d0d3e9c0b798ed14a4af1ddb7dc1c7b41df91c9c"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.5.7"
++    version: "2.5.8"
+   freezed_annotation:
+     dependency: "direct main"
+     description:
+@@ -1025,10 +1004,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: google_fonts
+-      sha256: b1ac0fe2832c9cc95e5e88b57d627c5e68c223b9657f4b96e1487aa9098c7b82
++      sha256: ba03d03bcaa2f6cb7bd920e3b5027181db75ab524f8891c8bc3aa603885b8055
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.2.1"
++    version: "6.3.3"
+   graphs:
+     dependency: transitive
+     description:
+@@ -1206,10 +1185,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: intl
+-      sha256: d6f56758b7d3014a48af9701c085700aac781a92a87a62b1333b46d8879661cf
++      sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.19.0"
++    version: "0.20.3"
+   io:
+     dependency: transitive
+     description:
+@@ -1262,10 +1241,10 @@ packages:
+     dependency: "direct dev"
+     description:
+       name: json_serializable
+-      sha256: c2fcb3920cf2b6ae6845954186420fca40bc0a8abcc84903b7801f17d7050d7c
++      sha256: c50ef5fc083d5b5e12eef489503ba3bf5ccc899e487d691584699b4bdefeea8c
+       url: "https://pub.dev"
+     source: hosted
+-    version: "6.9.0"
++    version: "6.9.5"
+   keyboard_height_plugin:
+     dependency: "direct main"
+     description:
+@@ -1278,26 +1257,26 @@ packages:
+     dependency: "direct main"
+     description:
+       name: leak_tracker
+-      sha256: "7bb2830ebd849694d1ec25bf1f44582d6ac531a57a365a803a6034ff751d2d06"
++      sha256: "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "10.0.7"
++    version: "11.0.2"
+   leak_tracker_flutter_testing:
+     dependency: transitive
+     description:
+       name: leak_tracker_flutter_testing
+-      sha256: "9491a714cca3667b60b5c420da8217e6de0d1ba7a5ec322fab01758f6998f379"
++      sha256: "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.0.8"
++    version: "3.0.10"
+   leak_tracker_testing:
+     dependency: transitive
+     description:
+       name: leak_tracker_testing
+-      sha256: "6ba465d5d76e67ddf503e1161d1f4a6bc42306f9d66ca1e8f079a47290fb06d3"
++      sha256: "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "3.0.1"
++    version: "3.0.2"
+   linked_scroll_controller:
+     dependency: "direct main"
+     description:
+@@ -1354,14 +1333,6 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "1.3.0"
+-  macros:
+-    dependency: transitive
+-    description:
+-      name: macros
+-      sha256: "1d9e801cd66f7ea3663c45fc708450db1fa57f988142c64289142c9b7ee80656"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "0.1.3-main.0"
+   markdown:
+     dependency: "direct main"
+     description:
+@@ -1382,26 +1353,26 @@ packages:
+     dependency: transitive
+     description:
+       name: matcher
+-      sha256: d2323aa2060500f906aa31a895b4030b6da3ebdcc5619d14ce1aada65cd161cb
++      sha256: "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.12.16+1"
++    version: "0.12.20"
+   material_color_utilities:
+     dependency: transitive
+     description:
+       name: material_color_utilities
+-      sha256: f7142bb1154231d7ea5f96bc7bde4bda2a0945d2806bb11670e30b850d56bdec
++      sha256: "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.11.1"
++    version: "0.13.0"
+   meta:
+     dependency: transitive
+     description:
+       name: meta
+-      sha256: bdb68674043280c3428e9ec998512fb681678676b3c54e773629ffe74419f8c7
++      sha256: "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.15.0"
++    version: "1.19.0"
+   mime:
+     dependency: "direct main"
+     description:
+@@ -1450,14 +1421,6 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "0.5.0"
+-  node_preamble:
+-    dependency: transitive
+-    description:
+-      name: node_preamble
+-      sha256: "6e7eac89047ab8a8d26cf16127b5ed26de65209847630400f9aefd7cd5c730db"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "2.0.2"
+   numerus:
+     dependency: "direct main"
+     description:
+@@ -1510,10 +1473,10 @@ packages:
+     dependency: "direct main"
+     description:
+       name: path
+-      sha256: "087ce49c3f0dc39180befefc60fdb4acd8f8620e5682fe2476afd0b3688bb4af"
++      sha256: "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.9.0"
++    version: "1.9.1"
+   path_drawing:
+     dependency: transitive
+     description:
+@@ -1941,22 +1904,6 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "1.4.2"
+-  shelf_packages_handler:
+-    dependency: transitive
+-    description:
+-      name: shelf_packages_handler
+-      sha256: "89f967eca29607c933ba9571d838be31d67f53f6e4ee15147d5dc2934fee1b1e"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "3.0.2"
+-  shelf_static:
+-    dependency: transitive
+-    description:
+-      name: shelf_static
+-      sha256: c87c3875f91262785dade62d135760c2c69cb217ac759485334c5857ad89f6e3
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.1.3"
+   shelf_web_socket:
+     dependency: transitive
+     description:
+@@ -1998,34 +1945,18 @@ packages:
+     dependency: transitive
+     description:
+       name: source_gen
+-      sha256: "14658ba5f669685cd3d63701d01b31ea748310f7ab854e471962670abcf57832"
++      sha256: "35c8150ece9e8c8d263337a265153c3329667640850b9304861faea59fc98f6b"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.5.0"
++    version: "2.0.0"
+   source_helper:
+     dependency: transitive
+     description:
+       name: source_helper
+-      sha256: "86d247119aedce8e63f4751bd9626fc9613255935558447569ad42f9f5b48b3c"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.3.5"
+-  source_map_stack_trace:
+-    dependency: transitive
+-    description:
+-      name: source_map_stack_trace
+-      sha256: c0713a43e323c3302c2abe2a1cc89aa057a387101ebd280371d6a6c9fa68516b
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "2.1.2"
+-  source_maps:
+-    dependency: transitive
+-    description:
+-      name: source_maps
+-      sha256: "190222579a448b03896e0ca6eca5998fa810fda630c1d65e2f78b3f638f54812"
++      sha256: a447acb083d3a5ef17f983dd36201aeea33fedadb3228fa831f2f0c92f0f3aca
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.10.13"
++    version: "1.3.7"
+   source_span:
+     dependency: transitive
+     description:
+@@ -2086,18 +2017,18 @@ packages:
+     dependency: transitive
+     description:
+       name: stack_trace
+-      sha256: "9f47fd3630d76be3ab26f0ee06d213679aa425996925ff3feffdec504931c377"
++      sha256: "277654b3034d17ac6f9f1cb5595db011b1d5d41e8806866db28e0abaa101c490"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "1.12.0"
++    version: "1.12.2"
+   stream_channel:
+     dependency: transitive
+     description:
+       name: stream_channel
+-      sha256: ba2aa5d8cc609d96bbb2899c28934f9e1af5cddbd60a827822ea467161eb54e7
++      sha256: "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.2"
++    version: "2.1.4"
+   stream_transform:
+     dependency: transitive
+     description:
+@@ -2210,30 +2141,14 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "1.2.1"
+-  test:
+-    dependency: transitive
+-    description:
+-      name: test
+-      sha256: "713a8789d62f3233c46b4a90b174737b2c04cb6ae4500f2aa8b1be8f03f5e67f"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.25.8"
+   test_api:
+     dependency: transitive
+     description:
+       name: test_api
+-      sha256: "664d3a9a64782fcdeb83ce9c6b39e78fd2971d4e37827b9b06c3aa1edc5e760c"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "0.7.3"
+-  test_core:
+-    dependency: transitive
+-    description:
+-      name: test_core
+-      sha256: "12391302411737c176b0b5d6491f466b0dd56d4763e347b6714efbaa74d7953d"
++      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.6.5"
++    version: "0.7.12"
+   time:
+     dependency: "direct main"
+     description:
+@@ -2392,10 +2307,10 @@ packages:
+     dependency: transitive
+     description:
+       name: value_layout_builder
+-      sha256: c02511ea91ca5c643b514a33a38fa52536f74aa939ec367d02938b5ede6807fa
++      sha256: ab4b7d98bac8cefeb9713154d43ee0477490183f5aa23bb4ffa5103d9bbf6275
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.4.0"
++    version: "0.5.0"
+   vector_graphics:
+     dependency: transitive
+     description:
+@@ -2424,10 +2339,10 @@ packages:
+     dependency: transitive
+     description:
+       name: vector_math
+-      sha256: "80b3257d1492ce4d091729e3a67a60407d227c27241d6927be0130c98e741803"
++      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
+       url: "https://pub.dev"
+     source: hosted
+-    version: "2.1.4"
++    version: "2.4.4"
+   version:
+     dependency: "direct main"
+     description:
+@@ -2492,14 +2407,6 @@ packages:
+       url: "https://pub.dev"
+     source: hosted
+     version: "3.0.4"
+-  webkit_inspection_protocol:
+-    dependency: transitive
+-    description:
+-      name: webkit_inspection_protocol
+-      sha256: "87d3f2333bb240704cd3f1c6b5b7acd8a10e7f0bc28c28dcf14e782014f4a572"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "1.2.1"
+   webview_flutter:
+     dependency: transitive
+     description:
+@@ -2590,5 +2497,5 @@ packages:
+     source: hosted
+     version: "3.1.3"
+ sdks:
+-  dart: ">=3.6.2 <4.0.0"
+-  flutter: ">=3.27.4"
++  dart: ">=3.11.0-0 <4.0.0"
++  flutter: ">=3.35.0"
+diff --git a/frontend/appflowy_flutter/pubspec.yaml b/frontend/appflowy_flutter/pubspec.yaml
+index 95d9bc2..778c1c8 100644
+--- a/frontend/appflowy_flutter/pubspec.yaml
++++ b/frontend/appflowy_flutter/pubspec.yaml
+@@ -54,7 +54,7 @@ dependencies:
+   envied: ^1.0.1
+   equatable: ^2.0.5
+   expandable: ^5.0.1
+-  extended_text_field: ^16.0.2
++  extended_text_field: ^17.0.0
+   extended_text_library: ^12.0.0
+   file: ^7.0.0
+   fixnum: ^1.1.0
+@@ -94,10 +94,10 @@ dependencies:
+   image_picker: ^1.0.4
+ 
+   #  third party packages
+-  intl: ^0.19.0
++  intl: ^0.20.3
+   json_annotation: ^4.8.1
+   keyboard_height_plugin: ^0.1.5
+-  leak_tracker: ^10.0.0
++  leak_tracker: ^11.0.1
+   linked_scroll_controller: ^0.2.0
+ 
+   # Notifications
+@@ -149,13 +149,11 @@ dependencies:
+   talker_bloc_logger: ^4.8.1
+   talker: ^4.7.1
+ 
+-  analyzer: 6.11.0
+ 
+   html: any
+ dev_dependencies:
+   # Introduce talker to log the bloc events, and only log the events in the development mode
+ 
+-  bloc_test: ^10.0.0
+   build_runner: ^2.4.9
+   envied_generator: ^1.0.1
+   flutter_lints: ^5.0.0
+@@ -174,6 +172,7 @@ dev_dependencies:
+   url_launcher_platform_interface: any
+ 
+ dependency_overrides:
++  intl: ^0.20.3
+   http: ^1.0.0
+   device_info_plus: ^11.2.2
+ 
+@@ -213,7 +212,7 @@ dependency_overrides:
+       commit: fbab857b1b1d209240a146d32f496379b9f62276
+       path: flutter_cache_manager
+ 
+-  flutter_sticky_header: ^0.7.0
++  flutter_sticky_header: ^0.8.0
+ 
+   reorderable_tabbar:
+     git:
