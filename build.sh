@@ -48,7 +48,7 @@ done
 APP_CONF_DIR="$ROOT/apps/$app"
 [ -f "$APP_CONF_DIR/app.conf" ] || die "没有这个项目：$app。用 ./build.sh --list 看有哪些。"
 
-SUBDIR="" SUBMODULES=""
+SUBDIR="" SUBMODULES="" KEEP_FILES=""
 # shellcheck disable=SC1091
 source "$APP_CONF_DIR/app.conf"
 

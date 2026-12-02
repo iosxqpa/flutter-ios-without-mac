@@ -86,11 +86,21 @@ apply_patch() {
 }
 
 # 把 apps/<项目>/files/ 里的文件按同样的相对路径放进上游仓库（上游没带、但编译要用的文件）。
+# app.conf 的 KEEP_FILES 里列出的文件只在上游目录里还没有时才放：那是给你换成自己内容的文件（比如登录参数），
+# 放进去之后改了，再运行不会被盖掉。
 copy_files() {
   [ -d "$APP_CONF_DIR/files" ] || return 0
-  cp -a "$APP_CONF_DIR/files/." "$SRC_DIR/"
+  local f
   echo "放进去的文件："
-  (cd "$APP_CONF_DIR/files" && find . -type f -o -type l | sed 's|^\./|  |')
+  while IFS= read -r f; do
+    if [ -e "$SRC_DIR/$f" ] && [[ " ${KEEP_FILES:-} " == *" $f "* ]]; then
+      echo "  $f（已经有了，不覆盖）"
+      continue
+    fi
+    mkdir -p "$(dirname "$SRC_DIR/$f")"
+    cp -a "$APP_CONF_DIR/files/$f" "$SRC_DIR/$f"
+    echo "  $f"
+  done < <(cd "$APP_CONF_DIR/files" && find . -type f -o -type l | sed 's|^\./||' | sort)
 }
 
 # Flutter 3.50.x：kxbuild 改 Flutter 工具时有一处没改上，生成的插件包里会没有插件。

@@ -126,7 +126,7 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 - rustdesk 的桥接代码要从官方 CI 下载，产物只保留一天左右；过期后自己生成的那条路没有验证过。见 [apps/rustdesk/README.md](apps/rustdesk/README.md)。
 - AppFlowy、rustdesk 的准备步骤很长（Rust 十几分钟、vcpkg），而且 Windows 的 WSL 上没有试过；其余项目的步骤和系统关系不大。
 - flutter_map 的地图图片来自国外的服务器，Flutter 的网络请求不走 iOS 系统设置里的代理，手机靠系统代理上网时地图是灰的。和编译无关，见它的 README。
-- gsy_github_app_flutter 的登录参数是占位的，能打开但登录不了。
+- gsy_github_app_flutter 的登录参数是占位的，能打开但不能用授权登录；要登录就换成自己的参数，见 [它的 README](apps/gsy_github_app_flutter/README.md)。
 
 ## 试过但没编成的
 
@@ -150,9 +150,10 @@ SUBDIR=<Flutter 工程在仓库里的目录，在根目录就留空>
 FLUTTER=<Flutter 版本>
 BUNDLE_ID=<Bundle ID，只是记一下>
 SUBMODULES=<要拉的子模块目录，没有就不写>
+KEEP_FILES=<files/ 里哪些文件已经有了就不覆盖（空格隔开），没有就不写>
 ```
 
-要改上游的源码就在克隆出来的目录里改好，`git diff > apps/<项目>/project.patch`（不要把 `project.pbxproj`、`Podfile.lock`、`pubspec.lock` 这些工具改的文件带进去）；上游没有的文件放进 `files/`；别的步骤写进 `prepare.sh`。
+要改上游的源码就在克隆出来的目录里改好，`git diff > apps/<项目>/project.patch`（不要把 `project.pbxproj`、`Podfile.lock`、`pubspec.lock` 这些工具改的文件带进去）；上游没有的文件放进 `files/`，每次运行都会放一遍，要留给使用者自己改的（比如登录参数）写进 `KEEP_FILES`；别的步骤写进 `prepare.sh`。
 
 ## 许可证
 
