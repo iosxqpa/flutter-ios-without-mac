@@ -78,7 +78,7 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 | [fl_chart](apps/fl_chart/) | 图表 | [imaNNeo/fl_chart](https://github.com/imaNNeo/fl_chart) 的 `example` | 3.47.2 |  |
 | [flutter_map](apps/flutter_map/) | 地图 | [fleaflet/flutter_map](https://github.com/fleaflet/flutter_map) 的 `example` | 3.47.2 |  |
 | [localsend](apps/localsend/) | 局域网互传文件 | [localsend/localsend](https://github.com/localsend/localsend) 的 `app` | 3.47.2 | 带 Rust、分享扩展；去掉 3 项能力 |
-| [games-endless_runner](apps/games-endless_runner/) | 跑酷小游戏 | [flutter/games](https://github.com/flutter/games) 的 `templates/endless_runner` | 3.47.2 |  |
+| [games-crossword](apps/games-crossword/) | 填字游戏 | [flutter/games](https://github.com/flutter/games) 的 `samples/crossword` | 3.47.2 |  |
 | [games-card](apps/games-card/) | 纸牌小游戏 | [flutter/games](https://github.com/flutter/games) 的 `templates/card` | 3.47.2 |  |
 | [samples-simple_shader](apps/samples-simple_shader/) | 着色器演示 | [flutter/samples](https://github.com/flutter/samples) 的 `simple_shader` | 3.50.0 |  |
 | [flutter_pokedex](apps/flutter_pokedex/) | 宝可梦图鉴 | [hungps/flutter_pokedex](https://github.com/hungps/flutter_pokedex) | 3.47.2 | 有补丁 |
@@ -97,6 +97,8 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 | [rustdesk](apps/rustdesk/) | 远程桌面 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) 的 `flutter` | 3.47.2 | 有补丁；vcpkg、Rust 库单独编；桥接代码要另外准备；去掉 2 项能力 |
 
 每个项目的报错原文、原因、改法在它自己的 README 里。
+
+`apps/` 里还有一个不在表里的 [games-endless_runner](apps/games-endless_runner/)（跑酷小游戏，同一个仓库的 `templates/endless_runner`）：能编过、能打开，但它是横屏的。
 
 ## 签名和能力
 

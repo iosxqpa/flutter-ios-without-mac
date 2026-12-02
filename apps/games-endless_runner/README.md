@@ -18,3 +18,5 @@
 ## 脚本做的步骤（doctor 和编译之外）
 
 - `pod install`。
+
+只能横屏。不在仓库首页的 24 个项目表里，换成了同一个仓库的 [games-crossword](../games-crossword/)。
