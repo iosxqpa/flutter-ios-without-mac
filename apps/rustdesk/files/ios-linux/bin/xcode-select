@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# libsodium-sys 的 build.rs 用 xcode-select -p 找 SDK；Linux 上没有这个命令，这里输出 kxbuild 的 Developer 目录。
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readlink -f "$HERE/../Developer"

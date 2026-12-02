@@ -1,0 +1,81 @@
+diff --git a/res/vcpkg/ffmpeg/portfile.cmake b/res/vcpkg/ffmpeg/portfile.cmake
+index 1b923dd..ff098db 100644
+--- a/res/vcpkg/ffmpeg/portfile.cmake
++++ b/res/vcpkg/ffmpeg/portfile.cmake
+@@ -180,6 +180,7 @@ elseif(VCPKG_TARGET_IS_OSX)
+ elseif(VCPKG_TARGET_IS_IOS)
+     string(APPEND OPTIONS "\
+ --arch=arm64 \
++--target-os=darwin \
+ --disable-autodetect \
+ --disable-hwaccels \
+ --disable-encoders \
+diff --git a/flutter/ios/Runner.xcodeproj/project.pbxproj b/flutter/ios/Runner.xcodeproj/project.pbxproj
+--- a/flutter/ios/Runner.xcodeproj/project.pbxproj
++++ b/flutter/ios/Runner.xcodeproj/project.pbxproj
+@@ -420,21 +420,13 @@
+ 					"-framework",
+ 					"\"flutter_keyboard_visibility\"",
+ 					"-framework",
+-					"\"image_picker_ios\"",
+-					"-framework",
+ 					"\"package_info_plus\"",
+ 					"-framework",
+-					"\"path_provider_foundation\"",
+-					"-framework",
+ 					"\"qr_code_scanner\"",
+ 					"-framework",
+ 					"\"sqflite\"",
+ 					"-framework",
+ 					"\"uni_links\"",
+-					"-framework",
+-					"\"url_launcher_ios\"",
+-					"-framework",
+-					"\"video_player_avfoundation\"",
+ 					"-framework",
+ 					"\"wakelock_plus\"",
+ 				);
+@@ -616,21 +608,13 @@
+ 					"-framework",
+ 					"\"flutter_keyboard_visibility\"",
+ 					"-framework",
+-					"\"image_picker_ios\"",
+-					"-framework",
+ 					"\"package_info_plus\"",
+ 					"-framework",
+-					"\"path_provider_foundation\"",
+-					"-framework",
+ 					"\"qr_code_scanner\"",
+ 					"-framework",
+ 					"\"sqflite\"",
+ 					"-framework",
+ 					"\"uni_links\"",
+-					"-framework",
+-					"\"url_launcher_ios\"",
+-					"-framework",
+-					"\"video_player_avfoundation\"",
+ 					"-framework",
+ 					"\"wakelock_plus\"",
+ 				);
+@@ -704,21 +688,13 @@
+ 					"-framework",
+ 					"\"flutter_keyboard_visibility\"",
+ 					"-framework",
+-					"\"image_picker_ios\"",
+-					"-framework",
+ 					"\"package_info_plus\"",
+ 					"-framework",
+-					"\"path_provider_foundation\"",
+-					"-framework",
+ 					"\"qr_code_scanner\"",
+ 					"-framework",
+ 					"\"sqflite\"",
+ 					"-framework",
+ 					"\"uni_links\"",
+-					"-framework",
+-					"\"url_launcher_ios\"",
+-					"-framework",
+-					"\"video_player_avfoundation\"",
+ 					"-framework",
+ 					"\"wakelock_plus\"",
+ 				);

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# --find clang/clang++ 返回本目录的包装脚本，其余交给 kxbuild 的 xcrun。
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+args=("$@"); n=${#args[@]}
+for ((i=0;i<n;i++)); do
+  case "${args[$i]}" in
+    --find|-find|-f)
+      t="${args[$((i+1))]:-}"
+      if [ -e "$HERE/$t" ]; then echo "$HERE/$t"; exit 0; fi
+      if [ "$t" = as ]; then echo "$HERE/clang"; exit 0; fi ;;
+  esac
+done
+exec "$(readlink -f "$HERE/../kx-xcrun")" "$@"

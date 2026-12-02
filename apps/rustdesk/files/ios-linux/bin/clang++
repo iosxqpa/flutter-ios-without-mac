@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# kxbuild 自带的 clang 默认目标是 Linux；这里补上 iPhone 真机的 -target 和 -isysroot，
+# 让按 Mac 写的构建脚本（只写 -arch arm64 / -miphoneos-version-min）能直接用。
+# toolchain-bin、iPhoneOS.sdk 是 setup.sh 建的链接。
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TC="$(readlink -f "$HERE/../toolchain-bin")"
+SDK="$(readlink -f "$HERE/../iPhoneOS.sdk")"
+tool=$(basename "$0")
+have_target=0; have_sysroot=0; have_min=0
+for a in "$@"; do
+  case "$a" in
+    -target|--target=*|-target=*) have_target=1 ;;
+    -isysroot|-isysroot*|--sysroot*) have_sysroot=1 ;;
+    -mios-version-min=*|-miphoneos-version-min=*) have_min=1 ;;
+  esac
+done
+extra=()
+if [ $have_target = 0 ]; then
+  if [ $have_min = 1 ]; then extra+=(-target arm64-apple-ios); else extra+=(-target "arm64-apple-ios${IPHONEOS_DEPLOYMENT_TARGET:-15.0}"); fi
+fi
+[ $have_sysroot = 0 ] && extra+=(-isysroot "$SDK")
+exec "$TC/$tool" "${extra[@]}" "$@"
