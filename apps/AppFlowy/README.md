@@ -27,7 +27,7 @@
 2. `files/frontend/build_rust_ios_linux.sh` 放进上游的 `frontend/`。
 3. `prepare.sh`，doctor 之前：装 Rust 1.85 和 `protoc_plugin` 21.1.2，运行 `build_rust_ios_linux.sh` 编 Rust 核心。
 4. `kxbuild doctor`，`kxbuildfix flutter sh-to-bash`。
-5. `prepare.sh`，doctor 之后：给缓存里的两个依赖打补丁；生成多语言文件和图标；另开一份没改过的源码（`work/AppFlowy-codegen`），用 Flutter 3.27.4 生成 `*.g.dart`、`*.freezed.dart`（156 个文件），拷回来。
+5. `prepare.sh`，doctor 之后：给缓存里的两个依赖打补丁；生成多语言文件和图标；另开一份没改过的源码（`work/AppFlowy-codegen`），用 Flutter 3.27.4 生成 `*.g.dart`、`*.freezed.dart`（153 个文件），拷回来。
 6. `kxbuildfix flutter spm-link`，`pod install`，去掉能力，`kxbuild build`。
 
 ## 改了什么
@@ -72,7 +72,7 @@ cargo build --release --target aarch64-apple-ios --features dart --package=dart-
 
 ### 第三步：生成代码
 
-生成的代码（156 个文件）不在仓库里。用 Flutter 3.47.2 生成时报：
+生成的代码（153 个文件）不在仓库里。用 Flutter 3.47.2 生成时报：
 
 ```
 E freezed on lib/colorscheme/colorscheme.dart: Exception: Missing implementation of visitDotShorthandPropertyAccess
