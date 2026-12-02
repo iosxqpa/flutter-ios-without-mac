@@ -2,7 +2,8 @@
 #
 # 环境变量：
 #   VCPKG_ROOT            vcpkg 的目录。不设就克隆到 work/vcpkg（官方 CI 用的那个提交）
-#   RUSTDESK_BRIDGE_DIR   已经有桥接代码（6 个文件，按仓库里的相对路径放）的目录，设了就从这里拷
+#   RUSTDESK_BRIDGE_DIR   已经有桥接代码（6 个文件，按仓库里的相对路径放）的目录，设了就从这里拷；
+#                         不设就用本仓库带的那一份 apps/rustdesk/bridge/（只对 app.conf 里的那个提交有效）
 
 VCPKG_COMMIT=9e593bb18ea69cc5095e012465dcd675a822ed0d   # 上游 .github/workflows/flutter-build.yml 的 VCPKG_COMMIT_ID
 RUST_VERSION=1.75                                        # 同一个文件的 RUST_VERSION
@@ -65,6 +66,10 @@ bridge_code() {
   for f in "${BRIDGE_FILES[@]}"; do [ -f "$SRC_DIR/$f" ] || missing=1; done
   if [ $missing = 0 ]; then echo "桥接代码已经有了"; return 0; fi
 
+  # 仓库里带了一份编过的那一次用的桥接代码（apps/rustdesk/bridge/），没指定别的目录就用它
+  if [ -z "${RUSTDESK_BRIDGE_DIR:-}" ] && [ "$(cat "$APP_CONF_DIR/bridge/COMMIT" 2>/dev/null)" = "$COMMIT" ]; then
+    RUSTDESK_BRIDGE_DIR="$APP_CONF_DIR/bridge"
+  fi
   if [ -n "${RUSTDESK_BRIDGE_DIR:-}" ]; then
     for f in "${BRIDGE_FILES[@]}"; do cp "$RUSTDESK_BRIDGE_DIR/$f" "$SRC_DIR/$f"; done
     echo "桥接代码从 $RUSTDESK_BRIDGE_DIR 拷过来了"

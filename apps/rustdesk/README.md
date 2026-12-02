@@ -18,7 +18,7 @@
 - rustup。
 - `nasm`、`cmake`、`ninja-build`、`pkg-config`，以及 vcpkg 自己要的 `curl zip unzip tar`。
 - vcpkg：不用自己装，脚本会把它克隆到 `work/vcpkg`（官方 CI 用的那个提交）；已经有的话用 `VCPKG_ROOT` 指过去。
-- 桥接代码：见下面「桥接代码从哪来」。**这一步现在最可能卡住。**
+- 桥接代码：见下面「桥接代码从哪来」。仓库里带了一份，换提交时这一步最可能卡住。
 
 ## 脚本做的步骤
 
@@ -52,9 +52,11 @@ Dart 和 Rust 之间的桥接代码（6 个文件：`src/bridge_generated.rs`、
 
 编过的那一次，是从官方 CI（GitHub Actions 的 `Build flutter-rust-bridge` 工作流）下载了同一个提交的产物 `bridge-artifact-flutter-3.44`。**这个产物只保留一天左右**（2026-12-02 查到的几个，过期时间都是创建后一天），`e78e6ab` 这个提交的已经没有了。
 
+所以仓库里带了一份：`bridge/` 里是编过的那一次用的 6 个文件，就是当时从官方 CI 下载的产物，没有改过。它们是 RustDesk 的代码生成出来的，许可证和 RustDesk 一样是 AGPL-3.0（`bridge/LICENCE`）。它只对 `app.conf` 里的那个提交有效（`bridge/COMMIT` 记着），换了提交脚本就不用它。
+
 脚本按这个顺序找：
 
-1. 设了 `RUSTDESK_BRIDGE_DIR` 就从那个目录拷（6 个文件按上面的相对路径放）。
+1. 设了 `RUSTDESK_BRIDGE_DIR` 就从那个目录拷（6 个文件按上面的相对路径放）；没设、提交又对得上，就用仓库里带的 `bridge/`。
 2. 装了 `gh` 并登录的话，去官方 CI 找这个提交还没过期的产物。
 3. 都没有就照官方 `.github/workflows/bridge.yml` 自己生成：`cargo install cargo-expand --version 1.0.95`、`cargo install flutter_rust_bridge_codegen --version 1.80.1 --features uuid`，然后运行 `flutter_rust_bridge_codegen`。**这条路没有验证过**：官方是在 Flutter 3.44.9 上生成的，这里用的是 3.47.2；还要系统里有 `libclang-dev`、`llvm-dev`。
 

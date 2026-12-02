@@ -153,3 +153,7 @@ SUBMODULES=<要拉的子模块目录，没有就不写>
 ```
 
 要改上游的源码就在克隆出来的目录里改好，`git diff > apps/<项目>/project.patch`（不要把 `project.pbxproj`、`Podfile.lock`、`pubspec.lock` 这些工具改的文件带进去）；上游没有的文件放进 `files/`；别的步骤写进 `prepare.sh`。
+
+## 许可证
+
+本仓库自己写的脚本和文档用 MIT 许可证（`LICENSE`）。`apps/<项目>/` 里的补丁和从上游带来的文件是上游代码的改动，各自沿用上游项目的许可证。
