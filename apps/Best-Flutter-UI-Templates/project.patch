@@ -1,0 +1,48 @@
+diff --git a/best_flutter_ui_templates/lib/hotel_booking/hotel_home_screen.dart b/best_flutter_ui_templates/lib/hotel_booking/hotel_home_screen.dart
+index 0f449e4..ea318c2 100644
+--- a/best_flutter_ui_templates/lib/hotel_booking/hotel_home_screen.dart
++++ b/best_flutter_ui_templates/lib/hotel_booking/hotel_home_screen.dart
+@@ -399,7 +399,7 @@ class _HotelHomeScreenState extends State<HotelHomeScreen>
+                 },
+                 child: Padding(
+                   padding: const EdgeInsets.all(16.0),
+-                  child: Icon(
++                  child: FaIcon(
+                     FontAwesomeIcons.magnifyingGlass,
+                     size: 20,
+                     color:
+@@ -604,7 +604,7 @@ class _HotelHomeScreenState extends State<HotelHomeScreen>
+                       onTap: () {},
+                       child: Padding(
+                         padding: const EdgeInsets.all(8.0),
+-                        child: Icon(FontAwesomeIcons.locationDot),
++                        child: FaIcon(FontAwesomeIcons.locationDot),
+                       ),
+                     ),
+                   ),
+diff --git a/best_flutter_ui_templates/lib/hotel_booking/hotel_list_view.dart b/best_flutter_ui_templates/lib/hotel_booking/hotel_list_view.dart
+index 5fb65bf..9fdcf61 100644
+--- a/best_flutter_ui_templates/lib/hotel_booking/hotel_list_view.dart
++++ b/best_flutter_ui_templates/lib/hotel_booking/hotel_list_view.dart
+@@ -101,7 +101,7 @@ class HotelListView extends StatelessWidget {
+                                                 const SizedBox(
+                                                   width: 4,
+                                                 ),
+-                                                Icon(
++                                                FaIcon(
+                                                   FontAwesomeIcons.locationDot,
+                                                   size: 12,
+                                                   color: HotelAppTheme
+diff --git a/best_flutter_ui_templates/pubspec.yaml b/best_flutter_ui_templates/pubspec.yaml
+index 4d34cd6..57b441c 100644
+--- a/best_flutter_ui_templates/pubspec.yaml
++++ b/best_flutter_ui_templates/pubspec.yaml
+@@ -28,7 +28,7 @@ dependencies:
+     # The following adds the Cupertino Icons font to your application.
+     # Use with the CupertinoIcons class for iOS style icons.
+     cupertino_icons: ^1.0.8
+-    font_awesome_flutter: ^10.12.0
++    font_awesome_flutter: ^11.0.0
+     flutter_rating_bar: ^4.0.1
+     intl: ^0.20.2
+     animations: ^2.1.1
