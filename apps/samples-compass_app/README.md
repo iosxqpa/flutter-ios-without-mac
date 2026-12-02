@@ -15,7 +15,10 @@
 
 这个仓库要求 Dart 3.14，所以用 Flutter 3.50.0。一次编过。
 
+原来的图片地址已失效：示例数据（`assets/destinations.json`、`assets/activities.json`）里目的地和活动的图片放在 `storage.googleapis.com/tripedia-images/` 下，现在都返回 403。脚本把它们换成了 [picsum](https://picsum.photos) 的随机风景图（`https://picsum.photos/seed/<原来的文件名>/800/600`，同一个名字每次是同一张），图和地名不对应。
+
 ## 脚本做的步骤（doctor 和编译之外）
 
+- 示例数据里失效的图片地址换成 picsum 的（`prepare.sh`）。
 - Flutter 3.50.x：`kxbuildfix flutter spm-enable`。
 - `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程。Mac 上 `flutter build ios` 会自动做，Windows、Linux 上没有这一步，不做的话报 `module 'xxx' not found`。
