@@ -17,7 +17,6 @@ Flutter 组件图鉴。
 
 ## 脚本做的步骤（doctor 和编译之外）
 
-- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
 - `pod install`（3 个插件只支持 CocoaPods）。
 - `kxbuildfix appcaps rm-cap --all`。
 

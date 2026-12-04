@@ -13,7 +13,7 @@
 ./build.sh games-endless_runner --install
 ```
 
-工程里已经引用了插件包，不用 `spm-link`。一次编过。
+工程里已经引用了插件包，不用接插件包。一次编过。
 
 ## 脚本做的步骤（doctor 和编译之外）
 

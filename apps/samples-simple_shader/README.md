@@ -25,4 +25,4 @@
 
 ## 脚本做的步骤（doctor 和编译之外）
 
-- Flutter 3.50.x：`kxbuildfix flutter spm-enable`。
+没有。

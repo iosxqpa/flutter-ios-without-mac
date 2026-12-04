@@ -28,7 +28,7 @@
 3. `prepare.sh`，doctor 之前：装 Rust 1.85 和 `protoc_plugin` 21.1.2，运行 `build_rust_ios_linux.sh` 编 Rust 核心。
 4. `kxbuild doctor`，`kxbuildfix flutter sh-to-bash`。
 5. `prepare.sh`，doctor 之后：给缓存里的两个依赖打补丁；生成多语言文件和图标；另开一份没改过的源码（`work/AppFlowy-codegen`），用 Flutter 3.27.4 生成 `*.g.dart`、`*.freezed.dart`（153 个文件），拷回来。
-6. `kxbuildfix flutter spm-link`，`pod install`，去掉能力，`kxbuild build`。
+6. `pod install`，去掉能力，`kxbuild build`。
 
 ## 改了什么
 
@@ -92,7 +92,7 @@ E freezed on lib/colorscheme/colorscheme.dart: Exception: Missing implementation
 | `lib/flutter/af_dropdown_menu.dart:1062:28: Error: The return type ... is 'InputDecorationTheme', which does not match the return type, 'InputDecorationThemeData?'` | 两处换成新名字 |
 | `cross_cache-0.0.4/lib/src/cached_network_image.dart:15:7: Error: The non-abstract class 'CachedNetworkImage' is missing implementations for these members: NetworkImage.webHtmlElementStrategy` | 升级后还报，在依赖里补上这个成员 |
 
-整个过程里 Linux 才有的只有两件：Rust 核心不能用官方的 `cargo lipo`、要自己设环境变量；以及 `spm-link` 和 `sh-to-bash`。其余都是老项目跟不上新 Flutter。
+整个过程里 Linux 才有的只有两件：Rust 核心不能用官方的 `cargo lipo`、要自己设环境变量；以及 `sh-to-bash`；当时还要接插件包（`spm-link`），kxbuild 1.0.2026120416 起 doctor 自己会做。其余都是老项目跟不上新 Flutter。
 
 ## 去掉的能力
 

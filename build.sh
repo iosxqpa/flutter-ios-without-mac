@@ -74,11 +74,9 @@ if [ -f "$APP_CONF_DIR/prepare.sh" ]; then
 fi
 if declare -F before_doctor >/dev/null; then say "$app 特有的步骤（doctor 之前）"; before_doctor; fi
 
-enable_spm_if_needed
 doctor
 fix_project
 if declare -F after_doctor >/dev/null; then say "$app 特有的步骤（doctor 之后）"; after_doctor; fi
-link_plugins
 pod_install
 remove_caps
 [ "$stop_after" = prepare ] && exit 0

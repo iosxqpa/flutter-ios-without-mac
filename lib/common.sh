@@ -26,7 +26,19 @@ need_cmd() {
 check_tools() {
   need_cmd git "请先安装 git。"
   need_cmd kxbuild "请先安装 kxbuild（https://www.kxbuild.net），并把它的 bin 目录加进 PATH。"
+  check_kxbuild_version
   need_cmd kxbuildfix "它在 https://github.com/iosxqpa/kxbuildfix ，克隆后 go build -o kxbuildfix . ，再把所在目录加进 PATH。"
+}
+
+# 1.0.2026120416 起 kxbuild doctor 自己把插件包接进工程、在 Flutter 3.50.x 上也能改好 Flutter 工具，
+# 之前的版本要另外跑 kxbuildfix flutter spm-link、spm-enable（已废弃），所以要求这个版本以上。
+KXBUILD_MIN=1.0.2026120416
+check_kxbuild_version() {
+  local have
+  have=$(kxbuild version 2>&1 | grep -oE 'kxbuild Version=[^ ]+' | cut -d= -f2)
+  [ -n "$have" ] || die "读不到 kxbuild 的版本（kxbuild version）。"
+  [ "$(printf '%s\n%s\n' "$KXBUILD_MIN" "$have" | sort -V | head -1)" = "$KXBUILD_MIN" ] ||
+    die "kxbuild 是 $have，要 $KXBUILD_MIN 或更新的版本，请先更新 kxbuild。"
 }
 
 check_flutter() {
@@ -103,18 +115,6 @@ copy_files() {
   done < <(cd "$APP_CONF_DIR/files" && find . -type f -o -type l | sed 's|^\./||' | sort)
 }
 
-# Flutter 3.50.x：kxbuild 改 Flutter 工具时有一处没改上，生成的插件包里会没有插件。
-# 先让 kxbuild 把这个 SDK 改一遍，再用 kxbuildfix 补上那一处。两步都可以重复运行。
-enable_spm_if_needed() {
-  case "$FLUTTER" in
-    3.50.*)
-      say "Flutter $FLUTTER：kxbuild doctor，然后 kxbuildfix flutter spm-enable"
-      run kxbuild doctor > "$APP_DIR/doctor-sdk.log" 2>&1 || die "kxbuild doctor 失败，看 $APP_DIR/doctor-sdk.log"
-      run kxbuildfix flutter spm-enable
-      ;;
-  esac
-}
-
 # kxbuild doctor <工程>：装依赖、生成 Flutter 的文件。依赖没解出来时它的退出码也是 0，所以要看输出。
 doctor() {
   say "kxbuild doctor"
@@ -135,14 +135,6 @@ fix_project() {
   if [ -f "$APP_DIR/.flutter-plugins-dependencies" ]; then
     say "kxbuildfix flutter sh-to-bash"
     run kxbuildfix flutter sh-to-bash "$APP_DIR" | tail -6
-  fi
-}
-
-link_plugins() {
-  if [ -f "$APP_DIR/.flutter-plugins-dependencies" ] &&
-     [ -d "$APP_DIR/ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage" ]; then
-    say "kxbuildfix flutter spm-link"
-    run kxbuildfix flutter spm-link "$APP_DIR" | tail -6
   fi
 }
 

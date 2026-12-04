@@ -13,4 +13,4 @@
 ./build.sh games-crossword --install
 ```
 
-没有带原生代码的插件，不用 `spm-link`、`pod install`。一次编过。
+没有带原生代码的插件，不用接插件包、不用 `pod install`。一次编过。

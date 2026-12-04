@@ -26,7 +26,6 @@
 ## 脚本做的步骤（doctor 和编译之外）
 
 - `kxbuildfix flutter sh-to-bash`：把 `packages/localsend_isolates/rust_builder` 里两处 `sh` 改成 `bash`。
-- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
 - `pod install`。
 - `kxbuildfix appcaps rm-cap --all`：去掉主 App 和分享扩展的能力。
 

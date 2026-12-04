@@ -32,7 +32,7 @@
    - 装 Rust 1.75；系统里没有 OpenSSL 的开发文件就把 `libssl-dev` 的包下载下来解开用（不装进系统）；改 hwcodec 的 `build.rs`；`ios-linux/build_rust.sh` 编 Rust 库。
 5. `kxbuild doctor`。
 6. `prepare.sh`，doctor 之后：`sqflite` 2.2.0 的一个头文件里 `fmdb` 改成大写。
-7. `kxbuildfix flutter spm-link`，`pod install`，去掉能力，`kxbuild build`。
+7. `pod install`，去掉能力，`kxbuild build`。
 
 ## ios-linux/ 里有什么
 

@@ -27,7 +27,6 @@
 
 - `prepare.sh`：`ln -s ShareExtension ios/shareExtension`。
 - `prepare.sh`：`dart run build_runner build --delete-conflicting-outputs` 生成代码，约 50 秒。
-- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
 - `pod install`。
 - `kxbuildfix appcaps rm-cap --all`（要在建好链接之后，不然找不到扩展的能力文件）。
 

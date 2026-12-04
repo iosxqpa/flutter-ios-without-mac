@@ -13,7 +13,7 @@
 ./build.sh Best-Flutter-UI-Templates --install
 ```
 
-没有带原生代码的插件，不用 `spm-link`。
+没有带原生代码的插件，不用接插件包。
 
 ## 遇到过的报错
 
