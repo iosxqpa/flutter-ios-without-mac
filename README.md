@@ -23,7 +23,7 @@
 
 AppFlowy、rustdesk 还要别的，写在它们各自的 README 里。
 
-编过这 24 个的环境：Ubuntu 24.04，kxbuild 1.0.2026120105 和 1.0.2026120116，iPhone X（iOS 16.7）。
+编过这 24 个的环境：Ubuntu 24.04，kxbuild 1.0.2026120105 和 1.0.2026120116，iPhone X（iOS 16.7）。kxbuild 1.0.2026120416 起，下面第 2 步和第 6 步要解决的问题 `kxbuild doctor` 已经自己处理了，这两步运行时会发现没有要改的、直接跳过。
 
 ## 怎么用
 
@@ -58,11 +58,11 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 `lib/common.sh` 里，一个函数一步：
 
 1. 克隆上游到指定提交，打 `project.patch`，把 `files/` 里的文件放进去。
-2. Flutter 3.50.x 才有：`kxbuild doctor`，再 `kxbuildfix flutter spm-enable`，不做的话报 `module 'xxx' not found`，见[Flutter 3.50 的插件包是空的](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#flutter-350-的插件包是空的)。**这一步会改 Flutter SDK 里的一个文件**，还原办法见 kxbuildfix 的 README。
+2. Flutter 3.50.x 才有：`kxbuild doctor`，再 `kxbuildfix flutter spm-enable`（kxbuild 1.0.2026120416 起不需要），不做的话报 `module 'xxx' not found`，见[Flutter 3.50 的插件包是空的](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#flutter-350-的插件包是空的)。**这一步会改 Flutter SDK 里的一个文件**，还原办法见 kxbuildfix 的 README。
 3. `kxbuild doctor <工程>`：装依赖、生成 Flutter 的文件。依赖没解出来时它的退出码也是 0，脚本会看输出，见[依赖解不出来](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#依赖解不出来)。
 4. `kxbuildfix flutter sdk-path`：让工程里记的 Flutter SDK 路径跟上当前的 flutter。
 5. `kxbuildfix flutter sh-to-bash`：把插件里用 `sh` 运行 bash 脚本的地方改成用 `bash`（插件在 pub 缓存里的，改的是缓存里那一份），不改的话报 `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected`，见[Ubuntu 上的 sh 不是 bash](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#ubuntu-上的-sh-不是-bash)。已经把这台电脑的 `sh` 链到 bash（`sudo ln -sf bash /usr/bin/sh`）的话，这一步什么都不会改。
-6. `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，有带原生代码的插件才做；不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
+6. `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程（kxbuild 1.0.2026120416 起 doctor 自己会做），有带原生代码的插件才做；不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
 7. `pod install`：有插件只支持 CocoaPods，或者工程里留着 CocoaPods 的检查步骤时才做；后一种不做的话报 `The sandbox is not in sync with the Podfile.lock`，见[CocoaPods](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#cocoapods)。
 8. `kxbuildfix appcaps rm-cap --all`：去掉工程里声明的能力，见「签名和能力」。
 9. `kxbuild build ios/Runner.xcworkspace -c Release`（加 `--install` 就装到手机）。
