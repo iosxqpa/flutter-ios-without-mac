@@ -6,7 +6,9 @@
 ./build.sh flutter-tetris --install
 ```
 
-这个仓库不 fork 上游。每个项目在 `apps/<项目>/` 里放的是：编的是上游哪个提交、为了编过要打的补丁、这个项目特有的准备步骤，以及遇到过的报错和原因。`build.sh` 把上游克隆下来，照着做一遍。
+这个仓库不 fork 上游。每个项目在 `apps/<项目>/` 里放的是：编的是上游哪个提交、为了编过要打的补丁、这个项目特有的准备步骤，以及遇到过的报错和改法。`build.sh` 把上游克隆下来，照着做一遍。
+
+报错的原因写在博客的两篇文章里：[Flutter 特有的报错](https://iosxqpa.github.io/blog/flutter-apps-without-mac/)、[和技术栈无关的报错](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/)，这里只链过去。
 
 ## 要先装什么
 
@@ -36,7 +38,7 @@ AppFlowy、rustdesk 还要别的，写在它们各自的 README 里。
 - 上游克隆到 `work/<上游仓库名>/`（用 `WORK_DIR` 换地方），按提交号取，只取那一个提交。
 - 可以重复运行：克隆过的不再克隆，补丁打过的不再打，其余每一步都是做过就跳过。想从头来就删掉 `work/<上游仓库名>/`。
 - 每次 `kxbuild build` 的完整输出留在工程目录里的 `buildN.log`，N 每次加一。`kxbuild doctor`、`pod install` 的输出在旁边的 `doctor.log`、`pod.log`。
-- 编译失败时，日志最后一行常常只是 `PhaseScriptExecution failed`，真正的原因在前面，搜 `Error:` 或 `error:`。
+- 编译失败时，日志最后一行常常只是 `PhaseScriptExecution failed`，见[日志里找真正的报错](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#日志里找真正的报错)。
 
 ### Flutter 版本
 
@@ -56,12 +58,12 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 `lib/common.sh` 里，一个函数一步：
 
 1. 克隆上游到指定提交，打 `project.patch`，把 `files/` 里的文件放进去。
-2. Flutter 3.50.x 才有：`kxbuild doctor`，再 `kxbuildfix flutter spm-enable`。kxbuild 会改 Flutter 工具让 Windows、Linux 上也能用插件包，但 3.50.x 上有一处没改上，也不提示；不补上的话报 `module 'xxx' not found`。**这一步会改 Flutter SDK 里的一个文件**，还原办法见 kxbuildfix 的 README。
-3. `kxbuild doctor <工程>`：装依赖、生成 Flutter 的文件。依赖没解出来时它的退出码也是 0，脚本会看输出。
+2. Flutter 3.50.x 才有：`kxbuild doctor`，再 `kxbuildfix flutter spm-enable`，不做的话报 `module 'xxx' not found`，见[Flutter 3.50 的插件包是空的](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#flutter-350-的插件包是空的)。**这一步会改 Flutter SDK 里的一个文件**，还原办法见 kxbuildfix 的 README。
+3. `kxbuild doctor <工程>`：装依赖、生成 Flutter 的文件。依赖没解出来时它的退出码也是 0，脚本会看输出，见[依赖解不出来](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#依赖解不出来)。
 4. `kxbuildfix flutter sdk-path`：让工程里记的 Flutter SDK 路径跟上当前的 flutter。
-5. `kxbuildfix flutter sh-to-bash`：把插件里用 `sh` 运行 bash 脚本的地方改成用 `bash`。带 Rust 的插件常见，不改的话报 `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected`。这不是项目写错了：脚本本来就是 bash 的，Mac 上 `/bin/sh` 运行的就是 bash，Ubuntu 上 `/usr/bin/sh` 指向 dash。插件在 pub 缓存里的，改的是缓存里那一份。也可以不改项目，让这台电脑的 `sh` 指向 bash：`sudo ln -sf bash /usr/bin/sh`（换回来是 `sudo ln -sf dash /usr/bin/sh`），这一步就什么都不会改。
-6. `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，有带原生代码的插件才做。Mac 上 `flutter build ios` 会自动做这件事，Windows、Linux 上没有；不做的话报 `module 'xxx' not found`。
-7. `pod install`：有插件只支持 CocoaPods，或者工程里留着 CocoaPods 的检查步骤时才做。
+5. `kxbuildfix flutter sh-to-bash`：把插件里用 `sh` 运行 bash 脚本的地方改成用 `bash`（插件在 pub 缓存里的，改的是缓存里那一份），不改的话报 `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected`，见[Ubuntu 上的 sh 不是 bash](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#ubuntu-上的-sh-不是-bash)。已经把这台电脑的 `sh` 链到 bash（`sudo ln -sf bash /usr/bin/sh`）的话，这一步什么都不会改。
+6. `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，有带原生代码的插件才做；不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
+7. `pod install`：有插件只支持 CocoaPods，或者工程里留着 CocoaPods 的检查步骤时才做；后一种不做的话报 `The sandbox is not in sync with the Podfile.lock`，见[CocoaPods](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#cocoapods)。
 8. `kxbuildfix appcaps rm-cap --all`：去掉工程里声明的能力，见「签名和能力」。
 9. `kxbuild build ios/Runner.xcworkspace -c Release`（加 `--install` 就装到手机）。
 
@@ -96,7 +98,7 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 | [AppFlowy](apps/AppFlowy/) | 笔记和知识库 | [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) 的 `frontend/appflowy_flutter` | 3.47.2 | 有补丁；Rust 核心单独编；要 Flutter 3.27.4 生成代码；去掉 3 项能力 |
 | [rustdesk](apps/rustdesk/) | 远程桌面 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) 的 `flutter` | 3.47.2 | 有补丁；vcpkg、Rust 库单独编；桥接代码要另外准备；去掉 2 项能力 |
 
-每个项目的报错原文、原因、改法在它自己的 README 里。
+每个项目的报错原文、改了哪些文件、怎么改的在它自己的 README 里。
 
 `apps/` 里还有一个不在表里的 [games-endless_runner](apps/games-endless_runner/)（跑酷小游戏，同一个仓库的 `templates/endless_runner`）：能编过、能打开，但它是横屏的。
 
@@ -104,7 +106,7 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 
 脚本不管签名的细节：证书和描述文件由你按 kxbuild 的方式准备，`kxbuild build` 自己去找。
 
-编这 24 个时用的是**不带能力的通配符描述文件**，它给不了推送、App Group、Apple 登录这些能力，工程里声明了就签不上（`Provisioning profile "dev" doesn't include the App Groups capability`）。所以脚本对每个项目都运行 `kxbuildfix appcaps rm-cap --all`，把工程里声明的能力全去掉。24 个里有 6 个声明了能力：
+编这 24 个时用的是**不带能力的通配符描述文件**，工程里声明了能力就签不上（`Provisioning profile "dev" doesn't include the App Groups capability`），见[能力要去掉](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#能力要去掉)。所以脚本对每个项目都运行 `kxbuildfix appcaps rm-cap --all`，把工程里声明的能力全去掉。24 个里有 6 个声明了能力：
 
 | 项目 | 去掉的能力 | 受影响的功能 |
 |---|---|---|
@@ -115,7 +117,7 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 | flutter-wonderous-app | 推送、App Group（主 App 和小组件扩展） | 桌面小组件多半拿不到数据（没有实测） |
 | FlutterUnit | Apple 登录 | 用 Apple 账号登录多半不能用（没有实测） |
 
-去掉能力之后 App 还能不能用，看作者怎么写：把它当可选功能处理的，只是少一个功能；启动时就要用的，会崩。这 24 个去掉之后都能打开、能操作。
+这 24 个去掉之后都能打开、能操作。
 
 你的描述文件带着这些能力、想保留的话，把 `build.sh` 里 `remove_caps` 那一行去掉。
 
@@ -135,11 +137,11 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 | 项目 | 卡在哪 |
 |---|---|
 | [harmonoid/harmonoid](https://github.com/harmonoid/harmonoid) | 10 个 git 子模块里 9 个要登录才能拉，其中有编译必需的 `taglib`。公开的源码不全，和有没有 Mac 无关 |
-| [AimesSoft/NipaPlay-Reload](https://github.com/AimesSoft/NipaPlay-Reload) | Rust、26 个原生插件、Dart 代码都编过了，卡在工程里一步用 CMake 编 C++：它直接用系统的 `c++`，Linux 上是 gcc，不认 `-arch arm64`（`c++: error: unrecognized command-line option '-arch'`） |
+| [AimesSoft/NipaPlay-Reload](https://github.com/AimesSoft/NipaPlay-Reload) | Rust、26 个原生插件、Dart 代码都编过了，卡在工程里一步用 CMake 编 C++：它直接用系统的 `c++`（`c++: error: unrecognized command-line option '-arch'`） |
 | [fluttercandies/wechat_flutter](https://github.com/fluttercandies/wechat_flutter) | 原生部分编过了，卡在 Dart 代码：项目 8 个月没更新，依赖一个接一个跟不上新 Flutter（`wechat_camera_picker-4.6.0/...: Error: Type 'VideoViewType' not found.`）。和有没有 Mac 无关 |
 | [Chevey339/kelivo](https://github.com/Chevey339/kelivo) | Flutter 部分编完了，卡在工程里另一步要用 meson 把 iSH 编成 iPhone 的库（`error: missing meson llvm; install with: brew install meson ninja llvm lld`） |
 
-NipaPlay 和 kelivo 卡在同一类问题上：工程里自带一段 C/C++ 的编译，脚本是按 Mac 写的，Linux 上要另配交叉编译工具链。rustdesk 里给 clang 包一层、给 vcpkg 写工具链文件的做法应该也能用，没有回头去试。
+NipaPlay 和 kelivo 卡在同一类问题上，见[构建脚本默认在 Mac 上给 iPhone 编](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#构建脚本默认在-mac-上给-iphone-编)。rustdesk 里给 clang 包一层、给 vcpkg 写工具链文件的做法应该也能用，没有回头去试。
 
 ## 加一个项目
 

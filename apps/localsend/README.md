@@ -21,12 +21,12 @@
 
 | 报错 | 原因 | 怎么改 |
 |---|---|---|
-| `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected` | 编 Rust 的脚本本来就是 bash 的，调用时写的是 `sh`。Mac 上 `/bin/sh` 运行的就是 bash，Ubuntu 上 `/usr/bin/sh` 指向 dash，不认 bash 的写法 | 两处 `sh` 改成 `bash`：`rust_builder/ios/*.podspec` 和 `cargokit/build_pod.sh`。也可以不改项目，`sudo ln -sf bash /usr/bin/sh` |
+| `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected` | [Ubuntu 上的 sh 不是 bash](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#ubuntu-上的-sh-不是-bash) | 两处 `sh` 改成 `bash`：`rust_builder/ios/*.podspec` 和 `cargokit/build_pod.sh`。也可以不改项目，`sudo ln -sf bash /usr/bin/sh` |
 
 ## 脚本做的步骤（doctor 和编译之外）
 
 - `kxbuildfix flutter sh-to-bash`：把 `packages/localsend_isolates/rust_builder` 里两处 `sh` 改成 `bash`。
-- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程。Mac 上 `flutter build ios` 会自动做，Windows、Linux 上没有这一步，不做的话报 `module 'xxx' not found`。
+- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
 - `pod install`。
 - `kxbuildfix appcaps rm-cap --all`：去掉主 App 和分享扩展的能力。
 

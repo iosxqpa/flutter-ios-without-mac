@@ -17,7 +17,7 @@
 
 项目指定 Flutter 3.50.1 这一个版本。带 Rust 代码。
 
-3.50.1 和 3.50.0 一样，kxbuild 改 Flutter 工具时有一处没改上，`kxbuild doctor -v` 显示的却是 `already patched xcode_project.dart`，所以要 `kxbuildfix flutter spm-enable`。
+3.50.1 和 3.50.0 一样要 `kxbuildfix flutter spm-enable`，见[Flutter 3.50 的插件包是空的](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#flutter-350-的插件包是空的)。
 
 ## 遇到过的报错
 
@@ -29,5 +29,5 @@
 
 - `prepare.sh`：`rustup toolchain install 1.100.1 --profile minimal -t aarch64-apple-ios`。
 - Flutter 3.50.x：先用它运行一次 `kxbuild doctor`，再 `kxbuildfix flutter spm-enable`。
-- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程。Mac 上 `flutter build ios` 会自动做，Windows、Linux 上没有这一步，不做的话报 `module 'xxx' not found`。
+- `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，不做的话报 `module 'xxx' not found`，见[插件没有接进 iOS 工程](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#插件没有接进-ios-工程)。
 - `pod install`。

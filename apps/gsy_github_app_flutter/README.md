@@ -19,7 +19,7 @@ GitHub 客户端。
 
 | 报错 | 原因 | 怎么改 |
 |---|---|---|
-| `lib/common/net/address.dart:2:8: Error: Error when reading 'lib/common/config/ignoreConfig.dart': No such file or directory` | 这个文件放作者自己申请的 GitHub 登录参数，不进仓库，README 里写了要自己建 | 照 README 建一个，参数填占位的 |
+| `lib/common/net/address.dart:2:8: Error: Error when reading 'lib/common/config/ignoreConfig.dart': No such file or directory` | 这个文件放作者自己申请的 GitHub 登录参数，不进仓库，README 里写了要自己建，见[源码不全](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#源码不全) | 照 README 建一个，参数填占位的 |
 
 ## 改了什么
 

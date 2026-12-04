@@ -19,7 +19,7 @@
 
 | 报错 | 原因 | 怎么改 |
 |---|---|---|
-| doctor 里：`The current Dart SDK version is 3.13.2. Because samples requires SDK version ^3.14.0-0, version solving failed.`；编译时：`could not find included file 'Generated.xcconfig' in search paths` | 项目要求更新的 Dart，Flutter 3.47.2 不够，依赖没装上，后面的文件也就没生成 | 换用 Flutter 3.50.0 |
+| doctor 里：`The current Dart SDK version is 3.13.2. Because samples requires SDK version ^3.14.0-0, version solving failed.`；编译时：`could not find included file 'Generated.xcconfig' in search paths` | 项目要求 Dart 3.14，Flutter 3.47.2 不够，见[依赖解不出来](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#依赖解不出来) | 换用 Flutter 3.50.0 |
 
 这种情况下 `kxbuild doctor` 的退出码是 0，要看输出才知道依赖没装上；`build.sh` 会检查。
 

@@ -49,19 +49,19 @@
 
 ### 第一步：单独编 Rust 核心
 
-官方的做法是 `cargo make appflowy-ios`，里面用 `cargo lipo`，要 Mac。改成直接编：
+官方的做法是 `cargo make appflowy-ios`，里面用 `cargo lipo`，要 Mac（见[构建脚本默认在 Mac 上给 iPhone 编](https://iosxqpa.github.io/blog/ios-build-without-mac-errors/#构建脚本默认在-mac-上给-iphone-编)）。改成直接编：
 
 ```bash
 cargo build --release --target aarch64-apple-ios --features dart --package=dart-ffi
 ```
 
 - 装 Rust 1.85（项目指定）；只编 iPhone 真机这一个架构，因为没有模拟器的 SDK。
-- 要设几个环境变量，让 Rust 里夹带的 C 代码（rocksdb、sqlite、zstd）找到 kxbuild 带的 clang 和 iPhone 的 SDK。Mac 上这些是自动找到的。
+- 要设几个环境变量，让 Rust 里夹带的 C 代码（rocksdb、sqlite、zstd）找到 kxbuild 带的 clang 和 iPhone 的 SDK。
 - 出来一个 87 MB 的 `libdart_ffi.a`，拷到 `packages/appflowy_backend/ios/`。
 
 ### 第二步：装依赖
 
-都是项目跟不上新 Flutter，Mac 上也一样。
+都是项目跟不上新 Flutter，见[依赖解不出来](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#依赖解不出来)。
 
 | 报错 | 怎么改 |
 |---|---|
@@ -78,9 +78,11 @@ cargo build --release --target aarch64-apple-ios --features dart --package=dart-
 E freezed on lib/colorscheme/colorscheme.dart: Exception: Missing implementation of visitDotShorthandPropertyAccess
 ```
 
-项目用的代码生成器读不了新版 Dart。办法是另装一个 Flutter 3.27.4，只用它在一份没改过的源码里生成代码，再把生成的文件拷回来。
+项目用的代码生成器读不了新版 Dart。办法是另装一个 Flutter 3.27.4，只用它在一份没改过的源码里生成代码，再把生成的文件拷回来。见[生成的代码不在仓库里](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#生成的代码不在仓库里)。
 
 ### 第四步：编译
+
+见[依赖里的代码编不过](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#依赖里的代码编不过)、[Flutter 里改了名的类](https://iosxqpa.github.io/blog/flutter-apps-without-mac/#flutter-里改了名的类)。
 
 | 报错 | 怎么改 |
 |---|---|
