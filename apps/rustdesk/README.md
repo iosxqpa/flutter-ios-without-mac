@@ -82,7 +82,7 @@ Dart 和 Rust 之间的桥接代码（6 个文件：`src/bridge_generated.rs`、
 
 | 报错 | 原因 | 怎么改 |
 |---|---|---|
-| `sqflite.framework/Headers/SqfliteImport.h:16:9: error: 'fmdb/FMDB.h' file not found` | 框架叫 `FMDB`，头文件里写的是小写 `fmdb`。Mac 不分大小写 | 依赖缓存里这一行改成大写 |
+| `sqflite.framework/Headers/SqfliteImport.h:16:9: error: 'fmdb/FMDB.h' file not found` | 框架叫 `FMDB`，头文件里写的是小写 `fmdb`。Mac 的文件系统默认不区分大小写 | 依赖缓存里这一行改成大写 |
 | `ld64.lld: error: framework not found for -framework image_picker_ios`（另有 `path_provider_foundation`、`url_launcher_ios`、`video_player_avfoundation`） | 工程里把链接参数写死了（按老 Flutter 全走 CocoaPods 写的）；新 Flutter 把这 4 个插件放进了插件包，不再是单独的 framework。Mac 上用新 Flutter 也会报 | 从工程里删掉这 4 个 `-framework` |
 
 Linux 才有的问题这里最集中：ffmpeg 认错目标系统、OpenSSL、`xcode-select`、hwcodec 认错目标系统、头文件大小写。前四个是同一个根源：这些脚本都默认「在 Mac 上编」，没有考虑在别的系统上给 iPhone 编。

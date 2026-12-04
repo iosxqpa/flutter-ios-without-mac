@@ -21,7 +21,7 @@
 
 | 报错 | 原因 | 怎么改 |
 |---|---|---|
-| `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected` | 编 Rust 的脚本是用 `sh` 运行的，里面用了 bash 才有的写法。Mac 上 `sh` 就是 bash，Ubuntu 上 `sh` 是 dash | 两处 `sh` 改成 `bash`：`rust_builder/ios/*.podspec` 和 `cargokit/build_pod.sh` |
+| `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected` | 编 Rust 的脚本本来就是 bash 的，调用时写的是 `sh`。Mac 上 `/bin/sh` 运行的就是 bash，Ubuntu 上 `/usr/bin/sh` 指向 dash，不认 bash 的写法 | 两处 `sh` 改成 `bash`：`rust_builder/ios/*.podspec` 和 `cargokit/build_pod.sh`。也可以不改项目，`sudo ln -sf bash /usr/bin/sh` |
 
 ## 脚本做的步骤（doctor 和编译之外）
 

@@ -19,7 +19,7 @@
 
 | 报错 | 原因 | 怎么改 |
 |---|---|---|
-| `The file ".../ios/shareExtension/shareExtension.entitlements" could not be opened: ... no such file or directory` | 工程里写的目录是小写的 `shareExtension`，仓库里的目录是大写的 `ShareExtension`。Mac 的文件系统不分大小写，所以作者那边没问题；Linux 分 | `ln -s ShareExtension ios/shareExtension` |
+| `The file ".../ios/shareExtension/shareExtension.entitlements" could not be opened: ... no such file or directory` | 工程里写的目录是小写的 `shareExtension`，仓库里的目录是大写的 `ShareExtension`。Mac 的文件系统默认不区分大小写，所以作者那边没问题；Linux 区分 | `ln -s ShareExtension ios/shareExtension` |
 | `Provisioning profile "dev" doesn't include the App Groups capability. target=shareExtension` | 扩展的能力文件找得到了，里面也有 App Group | 链接建好之后再去掉一次能力 |
 | `lib/models/sync_state_model.dart:4:6: Error: Error when reading 'lib/models/sync_state_model.freezed.dart': No such file or directory`（同类的很多条） | 生成的代码不在仓库里，要自己生成 | `dart run build_runner build --delete-conflicting-outputs`（上游 README 里写了这一步） |
 

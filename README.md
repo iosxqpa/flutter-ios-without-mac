@@ -59,7 +59,7 @@ export FLUTTER_CMD_PREFIX="mise exec flutter@%s --"
 2. Flutter 3.50.x 才有：`kxbuild doctor`，再 `kxbuildfix flutter spm-enable`。kxbuild 会改 Flutter 工具让 Windows、Linux 上也能用插件包，但 3.50.x 上有一处没改上，也不提示；不补上的话报 `module 'xxx' not found`。**这一步会改 Flutter SDK 里的一个文件**，还原办法见 kxbuildfix 的 README。
 3. `kxbuild doctor <工程>`：装依赖、生成 Flutter 的文件。依赖没解出来时它的退出码也是 0，脚本会看输出。
 4. `kxbuildfix flutter sdk-path`：让工程里记的 Flutter SDK 路径跟上当前的 flutter。
-5. `kxbuildfix flutter sh-to-bash`：把插件里用 `sh` 运行 bash 脚本的地方改成用 `bash`。带 Rust 的插件常见，不改的话报 `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected`：Mac 上 `sh` 就是 bash，Ubuntu 上 `sh` 是 dash。插件在 pub 缓存里的，改的是缓存里那一份。
+5. `kxbuildfix flutter sh-to-bash`：把插件里用 `sh` 运行 bash 脚本的地方改成用 `bash`。带 Rust 的插件常见，不改的话报 `cargokit/build_pod.sh: 40: Syntax error: "(" unexpected`。这不是项目写错了：脚本本来就是 bash 的，Mac 上 `/bin/sh` 运行的就是 bash，Ubuntu 上 `/usr/bin/sh` 指向 dash。插件在 pub 缓存里的，改的是缓存里那一份。也可以不改项目，让这台电脑的 `sh` 指向 bash：`sudo ln -sf bash /usr/bin/sh`（换回来是 `sudo ln -sf dash /usr/bin/sh`），这一步就什么都不会改。
 6. `kxbuildfix flutter spm-link`：把 Flutter 生成的插件包接进 iOS 工程，有带原生代码的插件才做。Mac 上 `flutter build ios` 会自动做这件事，Windows、Linux 上没有；不做的话报 `module 'xxx' not found`。
 7. `pod install`：有插件只支持 CocoaPods，或者工程里留着 CocoaPods 的检查步骤时才做。
 8. `kxbuildfix appcaps rm-cap --all`：去掉工程里声明的能力，见「签名和能力」。
